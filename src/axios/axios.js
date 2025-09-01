@@ -5,7 +5,7 @@ const api = axios.create({
     headers:{
         accept: "application/json",
         "Content-Type": "application/json",
-        "X-AIO-Key": "aio_TbxV52gb1idZZ6GdqfMtX9nVHCJd",
+        "X-AIO-Key":"",
     },
 });
 
