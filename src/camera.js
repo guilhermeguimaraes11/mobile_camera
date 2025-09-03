@@ -1,6 +1,8 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
+import { createEvento } from "./axios/api";
 import { useRef, useState } from "react";
 import {
+  Alert,
   Button,
   StyleSheet,
   Text,
@@ -34,6 +36,24 @@ export default function Cam() {
       const data = await camRef.current.takePictureAsync();
       setCapturedPhoto(data.uri);
       setOpen(true);
+    
+      // Simular um formulario
+      const form = {
+        nome:"Evento teste",
+        descricao: "Evento teste Image Mobile",
+        data_hora:"2025-09-03",
+        local: "Franca",
+        fk_id_organizador:1
+      }
+
+    try{
+      const response = await createEvento(form,data.uri)
+      console.log("Evento Criado", response.data)
+      Alert.alert(response.data.message)
+    }catch(error){
+      console.log("Error", error.response.data.error)
+    }
+    
     }
   }
 
